@@ -4,4 +4,277 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Drum Machine</title>
+  <link rel="stylesheet" href="style.css">
   </head>
+
+  <body>
+     <div class="machine">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="logo">Drum Machine</div>
+
+      <div class="bpm-box">
+        <span>BPM</span>
+        <input type="range" min="60" max="200" value="120" title="Adjust BPM">
+        <span class="bpm-value">120</span>
+      </div>
+
+      <div class="transport">
+        <button class="btn btn-play">▶ Play</button>
+        <button class="btn btn-stop">■</button>
+        <button class="btn btn-clear">Clear</button>
+      </div>
+    </div>
+
+    <!-- PLAYHEAD BARS -->
+    <div class="playhead">
+      <div class="ph active"></div>  <!-- step 1 pre-lit as example -->
+      <div class="ph"></div>
+      <div class="ph"></div>
+      <div class="ph"></div>
+      <div class="ph"></div>
+      <div class="ph"></div>
+      <div class="ph"></div>
+      <div class="ph"></div>
+      <div class="ph"></div>
+      <div class="ph"></div>
+      <div class="ph"></div>
+      <div class="ph"></div>
+      <div class="ph"></div>
+      <div class="ph"></div>
+      <div class="ph"></div>
+      <div class="ph"></div>
+    </div>
+
+    <!-- BEAT RULER-->
+    <div class="beat-ruler">
+      <div class="beat-ruler-grid">
+        <span class="beat-num bar-start">1</span>
+        <span class="beat-num">2</span>
+        <span class="beat-num">3</span>
+        <span class="beat-num">4</span>
+        <span class="beat-num bar-start">5</span>
+        <span class="beat-num">6</span>
+        <span class="beat-num">7</span>
+        <span class="beat-num">8</span>
+        <span class="beat-num bar-start">9</span>
+        <span class="beat-num">10</span>
+        <span class="beat-num">11</span>
+        <span class="beat-num">12</span>
+        <span class="beat-num bar-start">13</span>
+        <span class="beat-num">14</span>
+        <span class="beat-num">15</span>
+        <span class="beat-num">16</span>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row" data-row="0">
+        <span class="row-label">Kick</span>
+        <div class="row-vol">
+            <input type="range" min="0" max="100" value="80" title="Kick volume control">
+        </div>
+        <div class="pads">
+          <div class="pad active"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad beat-4 active"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad beat-4 active"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad beat-4"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+        </div>
+      </div>
+      <div class="row" data-row="1">
+        <span class="row-label">Snare</span>
+        <div class="row-vol">
+            <input type="range" min="0" max="100" value="75" title="Snare volume control">
+        </div>
+        <div class="pads">
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad beat-4 active"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad beat-4"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad beat-4 active"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+        </div>
+      </div>
+
+      <div class="row" data-row="2">
+        <span class="row-label">Clap</span>
+        <div class="row-vol">
+            <input type="range" min="0" max="100" value="65" title="Clap volume control">
+        </div>
+        <div class="pads">
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad active"></div>
+          <div class="pad beat-4"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad active"></div>
+          <div class="pad beat-4"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad active"></div>
+          <div class="pad beat-4"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad active"></div>
+        </div>
+      </div>
+
+      <div class="row" data-row="3">
+        <span class="row-label">HH</span>
+        <div class="row-vol">
+            <input type="range" min="0" max="100" value="60" title="HH volume control">
+        </div>
+        <div class="pads">
+          <div class="pad active"></div>
+          <div class="pad active"></div>
+          <div class="pad active"></div>
+          <div class="pad active"></div>
+          <div class="pad beat-4 active"></div>
+          <div class="pad active"></div>
+          <div class="pad active"></div>
+          <div class="pad active"></div>
+          <div class="pad beat-4 active"></div>
+          <div class="pad active"></div>
+          <div class="pad active"></div>
+          <div class="pad active"></div>
+          <div class="pad beat-4 active"></div>
+          <div class="pad active"></div>
+          <div class="pad active"></div>
+          <div class="pad active"></div>
+        </div>
+      </div>
+      <div class="row" data-row="4">
+        <span class="row-label">OH</span>
+        <div class="row-vol">
+            <input type="range" min="0" max="100" value="55" title="OH volume control">
+        </div>
+        <div class="pads">
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad beat-4"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad active"></div>
+          <div class="pad beat-4"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad beat-4"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad active"></div>
+        </div>
+      </div>
+
+      <div class="row" data-row="5">
+        <span class="row-label">Tom</span>
+        <div class="row-vol">
+            <input type="range" min="0" max="100" value="70" title="Tom volume control">
+        </div>
+        <div class="pads">
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad active"></div>
+          <div class="pad"></div>
+          <div class="pad beat-4"></div>
+          <div class="pad"></div>
+          <div class="pad active"></div>
+          <div class="pad"></div>
+          <div class="pad beat-4"></div>
+          <div class="pad"></div>
+          <div class="pad active"></div>
+          <div class="pad"></div>
+          <div class="pad beat-4"></div>
+          <div class="pad"></div>
+          <div class="pad active"></div>
+          <div class="pad"></div>
+        </div>
+      </div>
+
+      <div class="row" data-row="6">
+        <span class="row-label">Rim</span>
+        <div class="row-vol">
+            <input type="range" min="0" max="100" value="50" title="Rim volume control">
+        </div>
+        <div class="pads">
+          <div class="pad"></div>
+          <div class="pad active"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad beat-4"></div>
+          <div class="pad active"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad beat-4"></div>
+          <div class="pad active"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad beat-4"></div>
+          <div class="pad active"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+        </div>
+      </div>
+
+      <div class="row" data-row="7">
+        <span class="row-label">Perc</span>
+        <div class="row-vol">
+            <input type="range" min="0" max="100" value="60" title="Perc volume control">
+        </div>
+        <div class="pads">
+          <div class="pad active"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad active"></div>
+          <div class="pad beat-4"></div>
+          <div class="pad"></div>
+          <div class="pad active"></div>
+          <div class="pad"></div>
+          <div class="pad beat-4 active"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+          <div class="pad active"></div>
+          <div class="pad beat-4"></div>
+          <div class="pad active"></div>
+          <div class="pad"></div>
+          <div class="pad"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="bottom">
+      <span class="hint">Phase 1 — HTML &amp; CSS only. No JavaScript yet.</span>
+      <span>8 tracks · 16 steps</span>
+    </div>
+
+  </div>
+
+</body>
+</html>
